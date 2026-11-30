@@ -46,7 +46,7 @@ void Schronisko::adoptujZwierze(int id){
             if((*it)->getGlod() > 70){
                 throw runtime_error("Zwierze jest zbyt głodne. Nakarm je przed podróżą. ");
             }
-            cout << "Sukces!<3" << (*it) -> getImie() << " znalazł nmowy dom!\n";
+            cout << "Sukces!<3 " << (*it) -> getImie() << " znalazł nmowy dom!\n";
             
             podopieczni.erase(it);
             return;
