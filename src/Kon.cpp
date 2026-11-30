@@ -34,6 +34,7 @@ void Kon::uplywDnia() {
     setGlod(getGlod() + 25);
     setSzczescie(getSzczescie() - 10);
     setEnergia(getEnergia() + 25);
+    sprawdzStanPoDniu();
 }
 
 string Kon::getGatunek() const{

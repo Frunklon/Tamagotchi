@@ -31,6 +31,7 @@ void Pies::uplywDnia(){
     setGlod(getGlod() + 20);
     setSzczescie(getSzczescie() - 10);
     setEnergia(getEnergia() + 15);
+    sprawdzStanPoDniu();
 }
 
 string Pies::getGatunek() const{

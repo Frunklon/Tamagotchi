@@ -33,6 +33,7 @@ void Kot::uplywDnia(){
     setGlod(getGlod() + 15);
     setSzczescie(getSzczescie() - 5);
     setEnergia(getEnergia() + 20);
+    sprawdzStanPoDniu();
 }
 
 string Kot::getGatunek() const {
