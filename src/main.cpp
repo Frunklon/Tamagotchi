@@ -106,7 +106,7 @@ int main(){
                     schronisko.przyjmijZwierze(make_unique<Kon>(id, imie));
                 }
                 else{
-                    invalid_argument("Wybrano nieistniejący gatunek!");
+                    throw invalid_argument("Wybrano nieistniejący gatunek!");
                 }
             }
             else if(wybor ==2){
