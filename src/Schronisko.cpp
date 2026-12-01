@@ -4,6 +4,9 @@
 #include <cstdlib>
 #include "Schronisko.h"
 #include <fstream>
+#include "Pies.h"
+#include "Kot.h"
+#include "Kon.h"
 
 using namespace std;
 
@@ -213,3 +216,5 @@ void Schronisko::wczytajGre(const string& nazwaPliku) {
     zapasKarmy = nowaKarma;
     licznikZgonow = noweZgony;
     cout << "Pomyślnie wczytano stan gry z pliku '" << nazwaPliku << "'!\n";
+
+}

@@ -11,7 +11,7 @@ Kot::Kot(int id , const string& imie, int poziomNiezaleznosci)
 int Kot::getPoziomNiezaleznosci() const{ return poziomNiezaleznosci; }
 
 void Kot::nakarm(int ilosc) {
-    int zjedzone = max(1, (ilosc *3)/4)
+    int zjedzone = max(1, (ilosc *3)/4);
     setGlod(getGlod() - zjedzone);
     cout << getImie() << " Kręcił się wokół miski i trochę zjadł \n";
     cout << "Aktualny głod: " << getGlod() << endl;
