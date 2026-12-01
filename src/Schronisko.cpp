@@ -138,6 +138,7 @@ void Schronisko::bawSieZeZwierzeciem(int id){
 
 void Schronisko::uleczZwierze(int id) {
     Zwierze* z = znajdzZwierze(id);
+
     if(!z->czyZyje()){
         throw runtime_error("Nie można uleczyć martwego zwierzecia...");
 
@@ -145,6 +146,9 @@ void Schronisko::uleczZwierze(int id) {
     if(z->getZdrowie()){
         cout << z->getImie() << " jest już zdrowe! :D\n";
         return;
+    }
+    if (z->getGlod() >= 80) {
+        throw runtime_error("Najpierw nakarm zwierzę przed leczeniem!");
     }
     z->ulecz();
     cout << z->getImie() << " otrzymał(a) leki i wróciło do zdrowia!\n";
@@ -195,7 +199,11 @@ void Schronisko::wczytajGre(const string& nazwaPliku) {
     int id, glod, szczescie, energia, wiek, dniChoroby, unikalny;
     bool zdrowie, zyje;
 
-    while (plik >> gatunek >> id >> imie >> glod >> szczescie >> energia >> zdrowie >> zyje >> wiek >> dniChoroby >> unikalny) {
+    while (plik >> ws && plik.peek() != EOF) {
+
+        if (!(plik >> gatunek >> id >> imie >> glod >> szczescie >> energia >> zdrowie>> zyje >> wiek >> dniChoroby >> unikalny)) {
+            throw runtime_error("Uszkodzony rekord zwierzęcia!");
+        }
         unique_ptr<Zwierze> z;
         if (gatunek == "Pies") {
             z = make_unique<Pies>(id, imie, unikalny);
@@ -209,12 +217,14 @@ void Schronisko::wczytajGre(const string& nazwaPliku) {
 
         z->wczytajStan(glod, szczescie, energia, zdrowie, zyje, wiek, dniChoroby);
         wczytane.push_back(move(z));
+        
     }
 
-    podopieczni = move(wczytane);
-    dzien = nowyDzien;
-    zapasKarmy = nowaKarma;
-    licznikZgonow = noweZgony;
-    cout << "Pomyślnie wczytano stan gry z pliku '" << nazwaPliku << "'!\n";
+        podopieczni = move(wczytane);
+        dzien = nowyDzien;
+        zapasKarmy = nowaKarma;
+        licznikZgonow = noweZgony;
+        cout << "Pomyślnie wczytano stan gry z pliku '" << nazwaPliku << "'!\n";
 
+    
 }

@@ -104,6 +104,15 @@ ostream& operator<<(ostream& os, const Zwierze& z){
 }
 
 void Zwierze::wczytajStan(int glod, int szczescie, int energia, bool zdrowie, bool zyje, int wiek, int dniChoroby) {
+    if (glod < 0 || glod > 100 ||
+        szczescie < 0 || szczescie > 100 ||
+        energia < 0 || energia > 100 ||
+        wiek < 1 || dniChoroby < 0) {
+
+        throw invalid_argument(
+            "Nieprawidłowe statystyki zwierzęcia!"
+        );
+    }
     this->glod = glod;
     this->szczescie = szczescie;
     this->energia = energia;

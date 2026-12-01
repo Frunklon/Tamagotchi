@@ -18,6 +18,10 @@ void Pies::nakarm(int ilosc){
 }
 
 void Pies::bawSie(){
+    if(getEnergia() < 15){
+        cout << getImie() << " jest zbyt zmęczony na zabawę!\n";
+        return;
+    }
     setSzczescie(getSzczescie() + 20);
     setEnergia(getEnergia() -15);
     setGlod(getGlod() + 10);
