@@ -19,7 +19,7 @@ Konsolowa gra symulacyjna typu Tamagotchi napisana w języku C++17 z wykorzystan
 * **Obsługa wyjątków (`try-catch-throw`):** Bezpieczna walidacja błędnych operacji (np. próba adopcji chorego/martwego zwierzęcia, brak karmy w magazynie, duplikat ID, niepoprawny plik zapisu).
 
 ## Diagram klas UML
-![Diagram klas UML](uml.drawio.png)
+![Diagram klas UML](UML.drawio.png)
 
 ## Kompilacja i uruchomienie
 
