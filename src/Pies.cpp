@@ -22,8 +22,9 @@ void Pies::bawSie(){
     setEnergia(getEnergia() -15);
     setGlod(getGlod() + 10);
     poziomWytresowania++;
-    cout << getImie() << "biegał wesoło po łące aportując piłkę \n";
+    cout << getImie() << " biegał wesoło po łące aportując piłkę \n";
     cout << "Poziom wytresowania: " << poziomWytresowania << endl;
+
 
 }
 
@@ -53,3 +54,6 @@ void Pies::rysuj() const{
     )" << endl;
 }
 
+string Pies::serializuj() const {
+    return Zwierze::serializuj() + " " + to_string(poziomWytresowania);
+}

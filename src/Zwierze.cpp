@@ -102,3 +102,20 @@ ostream& operator<<(ostream& os, const Zwierze& z){
        << "| Stan: " << (!z.zyje ? "MARTWE [R.I.P] [*]" : (z.zdrowie ? "Zdrowe <3" : "CHORE!!!"));
     return os;
 }
+
+void Zwierze::wczytajStan(int glod, int szczescie, int energia, bool zdrowie, bool zyje, int wiek, int dniChoroby) {
+    this->glod = glod;
+    this->szczescie = szczescie;
+    this->energia = energia;
+    this->zdrowie = zdrowie;
+    this->zyje = zyje;
+    this->wiek = wiek;
+    this->dniChoroby = dniChoroby;
+}
+
+string Zwierze::serializuj() const {
+    return getGatunek() + " " + to_string(id) + " " + imie + " " +
+           to_string(glod) + " " + to_string(szczescie) + " " +
+           to_string(energia) + " " + to_string(zdrowie) + " " +
+           to_string(zyje) + " " + to_string(wiek) + " " + to_string(dniChoroby);
+}

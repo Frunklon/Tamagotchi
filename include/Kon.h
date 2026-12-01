@@ -19,6 +19,7 @@ class Kon : public Zwierze{
         std::string getGatunek() const override;
         int getMaxWiek() const override;
         void rysuj() const override;
+        std::string serializuj() const override;
 
 };
 #endif

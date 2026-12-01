@@ -54,3 +54,7 @@ void Kot::rysuj() const{
      (__|___|__)
     )" << endl;
 }
+
+string Kot::serializuj() const {
+    return Zwierze::serializuj() + " " + to_string(poziomNiezaleznosci);
+}

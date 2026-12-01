@@ -76,6 +76,8 @@ int main(){
         cout << ZIELONY << " 7." << RESET << " Sortuj zwierzecia według poziomu głodu \n";
         cout << ZOLTY << " 8." << RESET << " Zakończ dzień (Przejdź do następnego dnia ) \n";
         cout << CZERWONY << " 0." << RESET << " Wyjdź z gry \n";
+        cout << CYJAN << " 9." << RESET << " Zapisz stan gry do pliku\n";
+        cout << CYJAN << "10." << RESET << " Wczytaj stan gry z pliku\n";
         cout << CYJAN << "=======================================================================\n"<< RESET;
         cout << "Twój wybór: ";
         wybor = wczytajLiczbe();
@@ -145,6 +147,12 @@ int main(){
             }
             else if(wybor==8){
                 schronisko.nastepnydzien();
+            }
+            else if (wybor == 9) {
+                schronisko.zapiszGre();
+            }
+            else if (wybor == 10) {
+                schronisko.wczytajGre();
             }
             else{
                 throw invalid_argument("Nieznana opcja w menu!");

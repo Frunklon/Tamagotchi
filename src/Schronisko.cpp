@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <cstdlib>
 #include "Schronisko.h"
+#include <fstream>
 
 using namespace std;
 
@@ -46,11 +47,12 @@ void Schronisko::adoptujZwierze(int id){
             if((*it)->getGlod() > 70){
                 throw runtime_error("Zwierze jest zbyt głodne. Nakarm je przed podróżą. ");
             }
-            cout << "Sukces!<3 " << (*it) -> getImie() << " znalazł nmowy dom!\n";
+            cout << "Sukces!<3 " << (*it) -> getImie() << " znalazł nowy dom!\n";
             
             podopieczni.erase(it);
             return;
         }
+
 
     }
     throw runtime_error("Nie znaleziono zwierzecia o podanym ID.");
@@ -160,3 +162,54 @@ void Schronisko::nastepnydzien(){
         }
     }
 }
+
+void Schronisko::zapiszGre(const string& nazwaPliku) const {
+    ofstream plik(nazwaPliku);
+    if (!plik.is_open()) {
+        throw runtime_error("Nie udało się otworzyć pliku do zapisu!");
+    }
+
+    plik << dzien << " " << zapasKarmy << " " << licznikZgonow << "\n";
+    for (const auto& z : podopieczni) {
+        plik << z->serializuj() << "\n";
+    }
+    cout << "Stan gry zostal zapisany do pliku '" << nazwaPliku << "'!\n";
+}
+
+void Schronisko::wczytajGre(const string& nazwaPliku) {
+    ifstream plik(nazwaPliku);
+    if (!plik.is_open()) {
+        throw runtime_error("Brak pliku zapisu '" + nazwaPliku + "'!");
+    }
+
+    int nowyDzien, nowaKarma, noweZgony;
+    if (!(plik >> nowyDzien >> nowaKarma >> noweZgony)) {
+        throw runtime_error("Plik zapisu jest uszkodzony!");
+    }
+
+    vector<unique_ptr<Zwierze>> wczytane;
+    string gatunek, imie;
+    int id, glod, szczescie, energia, wiek, dniChoroby, unikalny;
+    bool zdrowie, zyje;
+
+    while (plik >> gatunek >> id >> imie >> glod >> szczescie >> energia >> zdrowie >> zyje >> wiek >> dniChoroby >> unikalny) {
+        unique_ptr<Zwierze> z;
+        if (gatunek == "Pies") {
+            z = make_unique<Pies>(id, imie, unikalny);
+        } else if (gatunek == "Kot") {
+            z = make_unique<Kot>(id, imie, unikalny);
+        } else if (gatunek == "Kon") {
+            z = make_unique<Kon>(id, imie, unikalny);
+        } else {
+            throw runtime_error("Nieznany gatunek w pliku zapisu: " + gatunek);
+        }
+
+        z->wczytajStan(glod, szczescie, energia, zdrowie, zyje, wiek, dniChoroby);
+        wczytane.push_back(move(z));
+    }
+
+    podopieczni = move(wczytane);
+    dzien = nowyDzien;
+    zapasKarmy = nowaKarma;
+    licznikZgonow = noweZgony;
+    cout << "Pomyślnie wczytano stan gry z pliku '" << nazwaPliku << "'!\n";

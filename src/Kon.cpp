@@ -61,3 +61,7 @@ void Kon::rysuj() const{
        /  |         |  \
 )" << endl;
 }
+
+string Kon::serializuj() const {
+    return Zwierze::serializuj() + " " + to_string(szybkoscGalopu);
+}

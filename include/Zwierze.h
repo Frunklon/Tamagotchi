@@ -54,5 +54,9 @@ class Zwierze{
         bool operator==(const Zwierze& inne) const;
         bool operator<(const Zwierze& inne) const;
         friend std::ostream& operator<<(std::ostream& os, const Zwierze& z);
+
+        //zapis gry
+        void wczytajStan(int glod, int szczescie, int energia, bool zdrowie, bool zyje, int wiek, int dniChoroby);
+        virtual std::string serializuj() const;
 };
 #endif

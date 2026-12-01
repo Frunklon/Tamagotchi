@@ -34,7 +34,8 @@ class Schronisko{
         void uleczZwierze(int id);
         void nastepnydzien();
 
-        
+        void zapiszGre(const std::string& nazwaPliku = "zapis.txt") const;
+        void wczytajGre(const std::string& nazwaPliku = "zapis.txt");
 };
 
 #endif
